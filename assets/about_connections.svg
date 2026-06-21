@@ -1,0 +1,84 @@
+<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="conGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2BA68A"/>
+      <stop offset="100%" stop-color="#1F6B5C"/>
+    </linearGradient>
+    <filter id="nodeShadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3"/>
+      <feOffset dx="0" dy="3" result="offsetblur"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.2"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Soft backdrop -->
+  <circle cx="200" cy="150" r="140" fill="#2BA68A" opacity="0.08"/>
+
+  <!-- Connection lines (drawn behind nodes) -->
+  <g stroke="#1F6B5C" stroke-opacity="0.5" stroke-width="1.5" fill="none">
+    <line x1="80" y1="90" x2="200" y2="150"/>
+    <line x1="80" y1="210" x2="200" y2="150"/>
+    <line x1="200" y1="60" x2="200" y2="150"/>
+    <line x1="200" y1="150" x2="320" y2="100"/>
+    <line x1="200" y1="150" x2="320" y2="200"/>
+    <line x1="200" y1="150" x2="200" y2="240"/>
+  </g>
+
+  <!-- Animated dashes on key connections (visual movement) -->
+  <g stroke="#2BA68A" stroke-width="1.5" stroke-dasharray="4 4" fill="none" opacity="0.85">
+    <line x1="200" y1="150" x2="320" y2="100"/>
+    <line x1="80" y1="90" x2="200" y2="150"/>
+  </g>
+
+  <!-- Outer nodes (smaller, peripheral) -->
+  <!-- Left top: search icon -->
+  <g transform="translate(80, 90)">
+    <circle r="22" fill="#F5F1EA" filter="url(#nodeShadow)"/>
+    <circle cx="-3" cy="-3" r="6" stroke="#1F6B5C" stroke-width="2" fill="none"/>
+    <line x1="2" y1="2" x2="6" y2="6" stroke="#1F6B5C" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Left bottom: people -->
+  <g transform="translate(80, 210)">
+    <circle r="22" fill="#F5F1EA" filter="url(#nodeShadow)"/>
+    <circle cx="0" cy="-4" r="4" fill="#1F6B5C"/>
+    <path d="M -7 7 Q -7 1 0 1 Q 7 1 7 7 L 7 9 L -7 9 Z" fill="#1F6B5C"/>
+  </g>
+
+  <!-- Top: target -->
+  <g transform="translate(200, 60)">
+    <circle r="22" fill="#F5F1EA" filter="url(#nodeShadow)"/>
+    <circle r="9" stroke="#1F6B5C" stroke-width="1.5" fill="none"/>
+    <circle r="5" stroke="#1F6B5C" stroke-width="1.5" fill="none"/>
+    <circle r="2" fill="#2BA68A"/>
+  </g>
+
+  <!-- Right top: chart/growth -->
+  <g transform="translate(320, 100)">
+    <circle r="22" fill="#F5F1EA" filter="url(#nodeShadow)"/>
+    <path d="M -8 5 L -2 -1 L 3 2 L 9 -6" stroke="#1F6B5C" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 5 -6 L 9 -6 L 9 -2" stroke="#1F6B5C" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Right bottom: dollar/conversion -->
+  <g transform="translate(320, 200)">
+    <circle r="22" fill="#F5F1EA" filter="url(#nodeShadow)"/>
+    <text y="5" font-family="Fraunces, serif" font-size="18" font-weight="600" fill="#1F6B5C" text-anchor="middle">$</text>
+  </g>
+
+  <!-- Bottom: check (conversion success) -->
+  <g transform="translate(200, 240)">
+    <circle r="22" fill="#F5F1EA" filter="url(#nodeShadow)"/>
+    <path d="M -7 0 L -2 5 L 7 -5" stroke="#1F6B5C" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Center node (Pigeon hub) - larger, branded -->
+  <g transform="translate(200, 150)">
+    <circle r="42" fill="url(#conGrad)" filter="url(#nodeShadow)"/>
+    <circle r="42" fill="none" stroke="#2BA68A" stroke-opacity="0.4" stroke-width="1.5"/>
+    <circle r="52" fill="none" stroke="#2BA68A" stroke-opacity="0.2" stroke-width="1"/>
+    <text y="8" font-family="Fraunces, serif" font-size="32" font-weight="600" fill="#F5F1EA" text-anchor="middle">P</text>
+    <circle cx="13" cy="6" r="3.5" fill="#2BA68A"/>
+  </g>
+</svg>
