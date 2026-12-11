@@ -338,13 +338,15 @@
   display: grid !important;
   grid-template-columns: repeat(2, 1fr) !important;
   gap: 1.5rem;
-  width: 100%;
-  max-width: 1100px;
-  margin: 2rem auto 0;
+  width: min(1100px, calc(100vw - 3rem)) !important;
+  max-width: none !important;
+  margin: 2rem auto 0 !important;
+  align-self: center;
+  justify-self: center;
 }
 .works-gallery .creative {
   margin: 0 !important;
-  width: 100%;
+  width: 100% !important;
   aspect-ratio: 1 / 1;
   border-radius: 20px;
   overflow: hidden;
@@ -356,6 +358,9 @@
   object-fit: cover;
   display: block;
   border-radius: 0;
+}
+@media (max-width: 600px) {
+  .works-gallery { grid-template-columns: 1fr !important; }
 }
 @media (max-width: 600px) {
   .works-gallery { grid-template-columns: 1fr !important; }
