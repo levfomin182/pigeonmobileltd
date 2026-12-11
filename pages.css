@@ -332,26 +332,33 @@
 
 /* Failsafe: never let a reveal element stay invisible if JS doesn't fire */
 .no-js .reveal { opacity: 1 !important; transform: none !important; }
-/* OUR WORK - square grid */
+/* OUR WORK - 2 big squares per row */
 .works-gallery {
   columns: auto !important;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.25rem;
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 1100px;
+  margin: 2rem auto 0;
 }
 .works-gallery .creative {
   margin: 0 !important;
+  width: 100%;
   aspect-ratio: 1 / 1;
   border-radius: 20px;
   overflow: hidden;
   background: var(--color-bg-alt);
 }
 .works-gallery .creative img {
-  width: 100%;
-  height: 100%;
+  width: 100% !important;
+  height: 100% !important;
   object-fit: cover;
   display: block;
   border-radius: 0;
+}
+@media (max-width: 600px) {
+  .works-gallery { grid-template-columns: 1fr !important; }
 }
 @media (max-width: 900px) { .works-gallery { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 520px) { .works-gallery { grid-template-columns: 1fr; } }  
