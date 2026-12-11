@@ -332,3 +332,26 @@
 
 /* Failsafe: never let a reveal element stay invisible if JS doesn't fire */
 .no-js .reveal { opacity: 1 !important; transform: none !important; }
+/* OUR WORK - square grid */
+.works-gallery {
+  columns: auto !important;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+.works-gallery .creative {
+  margin: 0 !important;
+  aspect-ratio: 1 / 1;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--color-bg-alt);
+}
+.works-gallery .creative img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 0;
+}
+@media (max-width: 900px) { .works-gallery { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .works-gallery { grid-template-columns: 1fr; } }
